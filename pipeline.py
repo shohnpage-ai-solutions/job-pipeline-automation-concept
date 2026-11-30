@@ -199,6 +199,19 @@ def step_decide(item, decision, by, reason=""):
     write_state(state); audit(by, decision, item, reason)
 
 
+def logged_approval(item, by):
+    """True only if the audit log holds an approval of this item by this person, with no later decision on it."""
+    if not os.path.exists(log_path()): return False
+    ok = False
+    with open(log_path()) as f:
+        for line in f:
+            try: e = json.loads(line)
+            except ValueError: return False
+            if e.get("item") == item and e.get("action") in ("approved", "rejected"):
+                ok = e["action"] == "approved" and e.get("actor") == by
+    return ok
+
+
 def step_send(rubric, only=None):
     state, sent = read_state(), []
     limit = rubric["limits"]["max_sends_per_run"]
@@ -210,6 +223,10 @@ def step_send(rubric, only=None):
             if only:
                 audit("system", "refused_send", i, f"status is {d['status']}, not approved")
                 raise Refused(f"{i} is {d['status']}: only approved drafts can be sent")
+            continue
+        if not logged_approval(i, d["by"]):
+            audit("system", "refused_send", i, "the state file says approved but the log holds no matching approval")
+            if only: raise Refused(f"{i}: no matching approval in the audit log")
             continue
         if len(sent) >= limit:
             audit("system", "limit_reached", detail=f"max_sends_per_run={limit}"); break

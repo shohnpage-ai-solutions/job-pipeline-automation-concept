@@ -105,6 +105,16 @@ class ApprovalGateTests(Base):
         self.assertEqual(pipeline.step_send(self.rubric, only=i), [i])
         self.assertTrue(os.path.exists(os.path.join(self.tmp.name, "outbox", i + ".txt")))
 
+    def test_editing_the_state_file_cannot_approve_a_draft(self):
+        """Fault injection: flip a rejected draft to approved in the state file. The log has no approval, so it must not send."""
+        ids = self.drafted()
+        pipeline.step_decide(ids[0], "rejected", "test-reviewer", "not a fit")
+        state = pipeline.read_state(); state["drafts"][ids[0]]["status"] = "approved"; pipeline.write_state(state)
+        with self.assertRaises(pipeline.Refused):
+            pipeline.step_send(self.rubric, only=ids[0])
+        self.assertNotIn(ids[0], pipeline.step_send(self.rubric))
+        self.assertFalse(os.path.exists(os.path.join(self.tmp.name, "outbox", ids[0] + ".txt")))
+
     def test_rejected_draft_is_never_sent_in_a_bulk_send(self):
         ids = self.drafted()
         pipeline.step_decide(ids[0], "rejected", "test-reviewer", "not a fit")
