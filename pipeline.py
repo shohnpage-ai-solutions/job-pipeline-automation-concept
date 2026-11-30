@@ -25,6 +25,18 @@ def out_dir():
     return os.environ.get("PIPELINE_OUT", os.path.join(HERE, "out"))
 
 
+OWN_FILES = {"state.json", "audit.log", "audit.head", "outbox"}
+
+
+def clear_out():
+    """Deletes the output folder, but only if it holds nothing except files this program creates."""
+    d = out_dir()
+    if not os.path.isdir(d): return
+    foreign = set(os.listdir(d)) - OWN_FILES
+    if foreign: raise Refused(f"{d} holds files this program did not create ({sorted(foreign)[0]}), so it was not deleted")
+    shutil.rmtree(d)
+
+
 def load(path):
     with open(os.path.join(HERE, path)) as f:
         return json.load(f)
@@ -248,7 +260,7 @@ def table(rows):
 
 
 def demo(listings, profile, rubric):
-    shutil.rmtree(out_dir(), ignore_errors=True)
+    clear_out()
     print("1. SCORE every listing against the profile and rubric (all data here is made up)\n")
     table(rank(listings, profile, rubric))
     made = step_draft(listings, profile, rubric)
@@ -289,7 +301,7 @@ def main(argv=None):
         elif a.cmd == "approve": step_decide(a.id, "approved", a.by, a.reason); print("approved", a.id)
         elif a.cmd == "reject": step_decide(a.id, "rejected", a.by, a.reason); print("rejected", a.id)
         elif a.cmd == "send": print("sent:", ", ".join(step_send(rubric)) or "none")
-        elif a.cmd == "reset": shutil.rmtree(out_dir(), ignore_errors=True); print("output folder removed")
+        elif a.cmd == "reset": clear_out(); print("output folder removed")
         elif a.cmd == "log":
             if a.verify:
                 ok, msg = verify_log(); print(msg); return 0 if ok else 1

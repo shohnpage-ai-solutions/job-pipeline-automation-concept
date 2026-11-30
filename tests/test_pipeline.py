@@ -219,6 +219,22 @@ class AuditLogTests(Base):
         self.assertFalse(ok)
 
 
+class SafetyTests(Base):
+    def test_reset_refuses_a_folder_that_holds_someone_elses_files(self):
+        with open(os.path.join(self.tmp.name, "important.txt"), "w") as f:
+            f.write("keep me")
+        with self.assertRaises(pipeline.Refused):
+            pipeline.clear_out()
+        self.assertTrue(os.path.exists(os.path.join(self.tmp.name, "important.txt")))
+
+    def test_reset_removes_a_folder_that_holds_only_our_files_control(self):
+        """The control for the test above: with only our own files, the same call deletes the folder."""
+        pipeline.step_draft(self.listings, self.profile, self.rubric)
+        pipeline.clear_out()
+        self.assertFalse(os.path.exists(self.tmp.name))
+        os.makedirs(self.tmp.name)
+
+
 class WholeDemoTests(Base):
     def test_demo_runs_end_to_end_and_shows_the_refusal(self):
         buf = io.StringIO()
