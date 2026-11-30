@@ -1,0 +1,23 @@
+{
+ "note": "A made-up candidate who prefers local work. Not a real person.",
+ "name": "Alex Morgan",
+ "target_titles": [
+  "project manager",
+  "program manager",
+  "delivery lead"
+ ],
+ "skills": [
+  "planning",
+  "risk management",
+  "stakeholder reporting",
+  "agile",
+  "budgeting",
+  "vendor management"
+ ],
+ "pay_floor_hourly": 50,
+ "remote_ok": false,
+ "cities": [
+  "Riverton"
+ ],
+ "level": "senior"
+}

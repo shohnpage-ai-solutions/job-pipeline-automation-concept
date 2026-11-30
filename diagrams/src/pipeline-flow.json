@@ -1,0 +1,138 @@
+{
+ "title": "Job pipeline with a human approval gate",
+ "subtitle": "Listings are scored and drafted automatically. Nothing is sent until a named person approves, and every step is logged.",
+ "width": 960,
+ "height": 540,
+ "nodes": [
+  {
+   "id": "listings",
+   "label": "Job listings\n(made-up samples)",
+   "kind": "data",
+   "x": 40,
+   "y": 110,
+   "w": 170,
+   "h": 64
+  },
+  {
+   "id": "profile",
+   "label": "Profile and rubric\n(made-up)",
+   "kind": "data",
+   "x": 40,
+   "y": 290,
+   "w": 170,
+   "h": 64
+  },
+  {
+   "id": "score",
+   "label": "Score each listing\n(weighted rubric)",
+   "kind": "app",
+   "x": 300,
+   "y": 110,
+   "w": 190,
+   "h": 64
+  },
+  {
+   "id": "rank",
+   "label": "Rank as A, B or C\n(red flags cap at C)",
+   "kind": "app",
+   "x": 590,
+   "y": 110,
+   "w": 200,
+   "h": 64
+  },
+  {
+   "id": "limits",
+   "label": "Limits\n(max drafts, max sends)",
+   "kind": "control",
+   "x": 300,
+   "y": 290,
+   "w": 190,
+   "h": 64
+  },
+  {
+   "id": "draft",
+   "label": "Draft a reply\n(AI stand-in)",
+   "kind": "app",
+   "x": 590,
+   "y": 290,
+   "w": 200,
+   "h": 64
+  },
+  {
+   "id": "gate",
+   "label": "HUMAN APPROVAL\n(a named person decides)",
+   "kind": "control",
+   "x": 590,
+   "y": 420,
+   "w": 200,
+   "h": 64
+  },
+  {
+   "id": "send",
+   "label": "Outbox folder\n(demo: nothing is sent)",
+   "kind": "external",
+   "x": 300,
+   "y": 420,
+   "w": 190,
+   "h": 64
+  },
+  {
+   "id": "log",
+   "label": "Audit log\n(append-only, hash chain)",
+   "kind": "data",
+   "x": 40,
+   "y": 420,
+   "w": 190,
+   "h": 64
+  }
+ ],
+ "edges": [
+  {
+   "from": "listings",
+   "to": "score",
+   "label": "reads"
+  },
+  {
+   "from": "profile",
+   "to": "score",
+   "label": "weights",
+   "lx": 62,
+   "ly": 10
+  },
+  {
+   "from": "score",
+   "to": "rank",
+   "label": "scores"
+  },
+  {
+   "from": "rank",
+   "to": "draft",
+   "label": "top picks",
+   "lx": 40,
+   "ly": 0
+  },
+  {
+   "from": "limits",
+   "to": "draft",
+   "label": "caps",
+   "dashed": true
+  },
+  {
+   "from": "draft",
+   "to": "gate",
+   "label": "for review",
+   "lx": 40,
+   "ly": 0
+  },
+  {
+   "from": "gate",
+   "to": "send",
+   "label": "approved only"
+  },
+  {
+   "from": "send",
+   "to": "log",
+   "label": "recorded"
+  }
+ ]
+}

@@ -1,0 +1,211 @@
+{
+ "note": "All companies, roles and figures are invented for this demo.",
+ "listings": [
+  {
+   "id": "L-001",
+   "company": "Bluefen Logistics",
+   "title": "Project Manager, Platform Migration",
+   "city": "Riverton",
+   "remote": false,
+   "pay_min_hourly": 55,
+   "pay_max_hourly": 70,
+   "level": "senior",
+   "skills": [
+    "planning",
+    "risk management",
+    "stakeholder reporting",
+    "vendor management"
+   ],
+   "description": "Lead a warehouse system migration across three sites.",
+   "contact": "Hiring team"
+  },
+  {
+   "id": "L-002",
+   "company": "Alder and Finch Systems",
+   "title": "Senior Program Manager",
+   "city": "Lakemont",
+   "remote": true,
+   "pay_min_hourly": 60,
+   "pay_max_hourly": 80,
+   "level": "senior",
+   "skills": [
+    "planning",
+    "budgeting",
+    "stakeholder reporting",
+    "agile"
+   ],
+   "description": "Run a portfolio of customer onboarding projects.",
+   "contact": "Hiring team"
+  },
+  {
+   "id": "L-003",
+   "company": "Kestrel Row Health",
+   "title": "Delivery Lead, Digital Services",
+   "city": "Riverton",
+   "remote": true,
+   "pay_min_hourly": 48,
+   "pay_max_hourly": 58,
+   "level": "mid",
+   "skills": [
+    "agile",
+    "planning",
+    "stakeholder reporting"
+   ],
+   "description": "Coordinate release planning for a patient portal.",
+   "contact": "Hiring team"
+  },
+  {
+   "id": "L-004",
+   "company": "Pinecrest Analytics",
+   "title": "Project Coordinator",
+   "city": "Ashford Bay",
+   "remote": false,
+   "pay_min_hourly": 28,
+   "pay_max_hourly": 34,
+   "level": "junior",
+   "skills": [
+    "planning",
+    "scheduling"
+   ],
+   "description": "Support project managers with scheduling and notes.",
+   "contact": "Hiring team"
+  },
+  {
+   "id": "L-005",
+   "company": "Northgate Cooperative",
+   "title": "Program Manager, Member Services",
+   "city": "Riverton",
+   "remote": false,
+   "pay_min_hourly": null,
+   "pay_max_hourly": null,
+   "level": "senior",
+   "skills": [
+    "budgeting",
+    "vendor management",
+    "risk management"
+   ],
+   "description": "Own a multi-year service improvement program.",
+   "contact": "Hiring team"
+  },
+  {
+   "id": "L-006",
+   "company": "Tallowmere Energy",
+   "title": "Project Manager, Field Operations",
+   "city": "Ashford Bay",
+   "remote": false,
+   "pay_min_hourly": 52,
+   "pay_max_hourly": 62,
+   "level": "senior",
+   "skills": [
+    "planning",
+    "risk management",
+    "vendor management",
+    "safety reporting"
+   ],
+   "description": "Plan maintenance shutdowns across regional sites.",
+   "contact": "Hiring team"
+  },
+  {
+   "id": "L-007",
+   "company": "Quillon Works",
+   "title": "Sales Project Manager",
+   "city": "Lakemont",
+   "remote": true,
+   "pay_min_hourly": null,
+   "pay_max_hourly": null,
+   "level": "mid",
+   "skills": [
+    "planning",
+    "negotiation"
+   ],
+   "description": "Commission only role. Earnings depend on closed deals.",
+   "contact": "Hiring team"
+  },
+  {
+   "id": "L-008",
+   "company": "Marrow Lane Studios",
+   "title": "Producer",
+   "city": "Riverton",
+   "remote": false,
+   "pay_min_hourly": 35,
+   "pay_max_hourly": 45,
+   "level": "mid",
+   "skills": [
+    "scheduling",
+    "budgeting"
+   ],
+   "description": "Produce short video projects for clients.",
+   "contact": "Hiring team"
+  },
+  {
+   "id": "L-009",
+   "company": "Harborline Freight",
+   "title": "Senior Project Manager",
+   "city": "Lakemont",
+   "remote": true,
+   "pay_min_hourly": 58,
+   "pay_max_hourly": 66,
+   "level": "senior",
+   "skills": [
+    "planning",
+    "risk management",
+    "budgeting",
+    "stakeholder reporting",
+    "agile"
+   ],
+   "description": "Lead a carrier integration program with weekly executive reporting.",
+   "contact": "Hiring team"
+  },
+  {
+   "id": "L-010",
+   "company": "Eastfield Learning",
+   "title": "Delivery Lead",
+   "city": "Ashford Bay",
+   "remote": true,
+   "pay_min_hourly": 44,
+   "pay_max_hourly": 52,
+   "level": "mid",
+   "skills": [
+    "agile",
+    "planning"
+   ],
+   "description": "Guide a small team shipping course updates.",
+   "contact": "Hiring team"
+  },
+  {
+   "id": "L-011",
+   "company": "Copperleaf Labs",
+   "title": "Program Manager, AI Initiatives",
+   "city": "Riverton",
+   "remote": true,
+   "pay_min_hourly": 65,
+   "pay_max_hourly": 85,
+   "level": "senior",
+   "skills": [
+    "planning",
+    "risk management",
+    "stakeholder reporting",
+    "vendor management",
+    "agile"
+   ],
+   "description": "Coordinate pilots of AI assistants with human review steps.",
+   "contact": "Hiring team"
+  },
+  {
+   "id": "L-012",
+   "company": "Sundial Retail",
+   "title": "Operations Analyst",
+   "city": "Lakemont",
+   "remote": false,
+   "pay_min_hourly": 38,
+   "pay_max_hourly": 46,
+   "level": "mid",
+   "skills": [
+    "reporting",
+    "planning"
+   ],
+   "description": "Analyse store operations data. Unpaid trial week required.",
+   "contact": "Hiring team"
+  }
+ ]
+}

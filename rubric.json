@@ -1,0 +1,25 @@
+{
+ "version": 1,
+ "note": "Made-up example weights. Each component scores 0 to 1 and is multiplied by its weight. Weights add up to 100. A red flag caps the class at C.",
+ "weights": {
+  "title_fit": 30,
+  "skills": 25,
+  "pay": 20,
+  "location": 15,
+  "seniority": 10
+ },
+ "red_flag_penalty_each": 10,
+ "red_flag_terms": [
+  "commission only",
+  "unpaid trial",
+  "pay to start"
+ ],
+ "classes": {
+  "A": 90,
+  "B": 65
+ },
+ "limits": {
+  "max_drafts_per_run": 5,
+  "max_sends_per_run": 3
+ }
+}
