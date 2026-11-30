@@ -8,13 +8,13 @@ A worked example of an AI-assisted tracking pipeline with scoring and human appr
 
 Anyone tracking a long list of opportunities, whether jobs, leads or vendor bids, runs into the same three problems. The list is too long to read carefully. Judging each item the same way every time is tiring. And the moment a message is sent on your behalf, a mistake cannot be taken back.
 
-This project shows a pattern that handles all three. A **scoring step** ranks the list by a rubric you can read. A **drafting step** prepares a reply for the best matches. A **person approves each message** before anything leaves, and **every action is recorded** in a log that shows if it has been altered.
+This project shows a pattern that handles all three. A **scoring step** ranks the list by a rubric you can read. A **drafting step** prepares a reply for the best matches. A **person approves each message** before anything leaves, and **every action is recorded** in a log that shows if it has been altered (see the limits below).
 
 ## How the flow works
 
 ![Job pipeline flow diagram](diagrams/pipeline-flow.png)
 
-The purple box marked **HUMAN APPROVAL** is the point of the design. Everything before it is automatic and cheap to redo. Everything after it is allowed only for drafts a named person has approved. Limits cap how many drafts and sends happen in one run.
+The purple box marked **HUMAN APPROVAL** is the point of the design. Everything before it is automatic and cheap to redo. Everything after it is allowed only for drafts that have a recorded approval from a person whose name was entered. Limits cap how many drafts and sends happen in one run, not in a day.
 
 ## Run it yourself
 
@@ -24,7 +24,7 @@ You need Python 3 (tested with 3.14). There is nothing to install, no account to
 python3 pipeline.py demo
 ```
 
-The demo scores twelve made-up listings, drafts replies for the best five, plays a simulated reviewer who approves four and rejects one, tries to send the rejected one and is refused, "sends" the approved ones into a local folder, and checks the audit log. Nothing leaves your computer.
+The demo scores twelve made-up listings, drafts replies for the best five, plays a simulated reviewer who approves four and rejects one, tries to send the rejected one and is refused, "sends" the approved ones into a local folder (three of the four, because the send limit is three), and checks the audit log. Nothing leaves your computer.
 
 You can also take the steps one at a time:
 
@@ -55,25 +55,34 @@ The rubric is in [rubric.json](rubric.json), and [docs/scoring-rubric.md](docs/s
 | [pipeline.py](pipeline.py) | The whole pipeline in one readable file, standard library only |
 | [rubric.json](rubric.json) | The made-up weights, thresholds and limits |
 | [data/](data) | Twelve invented listings and one invented candidate |
-| [tests/](tests) | 24 tests, including ones that inject a fault to prove a guardrail can fail |
+| [tests/](tests) | 32 tests, including ones that inject a fault to prove a guardrail can fail |
 | [docs/scoring-rubric.md](docs/scoring-rubric.md) | The rubric and the reasoning behind it |
 | [examples/sheet-automation/](examples/sheet-automation) | A short spreadsheet script that flags stale rows (illustration, not run by the tests) |
-| [diagrams/](diagrams) | The flow diagram, its source and the tool that draws it |
+| [diagrams/](diagrams) | The flow diagram and its source file |
+| [tools/](tools) | The script that redraws the diagram. It needs Python 3, Google Chrome and the Pillow library, and is optional for running the demo |
 
 ## The guardrails, and how each is tested
 
 | Guardrail | What it does | Test |
 |---|---|---|
-| Approval gate | An unapproved draft cannot be sent, and the refusal is logged | Tries to send before approval and expects a refusal, then approves and expects success |
-| Named decision | A decision needs a named person and cannot be changed afterwards | Tries a blank name and a second decision |
-| Limits | Caps drafts and sends per run | Sets each limit to 1 and counts |
+| Approval gate | An unapproved draft cannot be sent, and the refusal is logged. A send also needs a matching approval in the audit log, so editing the saved state alone is not enough | Tries to send before approval, then flips a rejected draft to approved in the state file and expects a refusal, then approves properly and expects success |
+| Named decision | A decision needs a name entered and cannot be changed afterwards | Tries a blank name and a second decision |
+| Limits | Caps drafts and sends per run (not per day) | Sets each limit to 1 and counts |
 | Red-flag cap | A risky listing cannot rank above the lowest class | Adds a red-flag phrase to the best listing and expects it to drop |
-| Tamper-evident log | Each log line carries the hash of the line before it | Edits one line, then deletes one, and expects both to be caught |
-| No network | The code imports nothing that could reach a network | Reads the imports and compares them to an allowed list |
+| Tamper-evident log | Each log line carries the hash of the line before it, and a separate head file records the entry count and the last line's hash | Edits a middle line, deletes a line, cuts off the end, edits the last line, deletes the head file and writes garbage into a line, and expects each to be reported |
+| Safe cleanup | `reset` and `demo` refuse to delete a folder that holds files the program did not create | Puts a foreign file in the output folder and expects the folder to survive |
+| No network | The source imports no networking modules | Reads the imports and compares them to an allowed list |
+
+### What these guardrails do not promise
+
+- **They are a workflow guard, not a security boundary.** The saved state, the log and the head file are plain files in one folder. Someone who can write to that folder can rewrite all three. For stronger protection, keep a copy of the head file somewhere the program cannot write.
+- **A name is entered, not verified.** The demo accepts any non-blank name. It does not check who the person is.
+- **Limits are per run.** Running the draft step again drafts more.
+- **No network means no networking imports.** The test reads the source's imports. It does not stop other ways a program could reach out.
 
 ## The drafting step is a stand-in
 
-The drafting function here is rule based so the demo needs no keys. It is the one place an AI model would plug in. Whatever fills that slot should see only the listing and the profile, and its output should go to the approval queue, never straight to a recipient. The companion repository `claude-agent-skills-library` covers the wider guardrail approach.
+The drafting function here is rule based so the demo needs no keys. It is the one place an AI model would plug in. Whatever fills that slot should see only the listing and the profile, and its output should go to the approval queue, never straight to a recipient.
 
 ## What was left out on purpose
 
@@ -85,7 +94,7 @@ This is a concept repository. It deliberately contains no real job listings, no 
 - [x] Draft replies for the best matches within a limit
 - [x] Require a named person's approval before anything is sent
 - [x] Keep a tamper-evident audit log
-- [x] Test every guardrail, including a fault that must be caught
+- [x] Test each guardrail listed above, including faults that must be caught
 - [ ] Plug in a real AI drafting step behind the same approval gate
 - [ ] Add a weekly report of approvals, rejections and the edit rate
 - [ ] Let the reviewer edit a draft before approving it
