@@ -110,7 +110,9 @@ def log_path(): return os.path.join(out_dir(), "audit.log")
 
 def read_state():
     if not os.path.exists(state_path()): return {"drafts": {}}
-    with open(state_path()) as f: return json.load(f)
+    try:
+        with open(state_path()) as f: return json.load(f)
+    except ValueError: raise Refused("the state file is damaged, so nothing was changed")
 
 
 def write_state(state):
@@ -153,12 +155,15 @@ def verify_log():
     with open(log_path()) as f:
         for line in f:
             if not line.strip(): continue
-            entry = json.loads(line)
-            if entry["prev"] != prev: return False, f"chain broken at entry {n + 1}"
+            try: entry_prev = json.loads(line)["prev"]
+            except (ValueError, KeyError, TypeError): return False, f"entry {n + 1} is not valid"
+            if entry_prev != prev: return False, f"chain broken at entry {n + 1}"
             prev = _line_hash(line); n += 1
     if n == 0: return False, "log is empty"
     if not os.path.exists(head_path()): return False, "head file missing, so the end of the log cannot be checked"
-    with open(head_path()) as f: head = json.load(f)
+    try:
+        with open(head_path()) as f: head = json.load(f)
+    except ValueError: return False, "head file is not valid"
     if head.get("count") != n: return False, f"log has {n} entries but the head file says {head.get('count')}"
     if head.get("hash") != prev: return False, "last entry does not match the head file"
     return True, f"{n} entries, chain intact (head matches)"

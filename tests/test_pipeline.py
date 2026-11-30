@@ -187,6 +187,23 @@ class AuditLogTests(Base):
         os.remove(pipeline.head_path())
         self.assertFalse(pipeline.verify_log()[0])
 
+    def test_garbage_in_the_log_is_reported_not_a_crash(self):
+        self.make_log()
+        lines = read(pipeline.log_path()).splitlines()
+        lines[2] = "{not json"
+        with open(pipeline.log_path(), "w") as f:
+            f.write("\n".join(lines) + "\n")
+        ok, msg = pipeline.verify_log()
+        self.assertFalse(ok)
+        self.assertIn("not valid", msg)
+
+    def test_a_damaged_state_file_is_refused_not_a_crash(self):
+        self.make_log()
+        with open(pipeline.state_path(), "w") as f:
+            f.write("{broken")
+        with self.assertRaises(pipeline.Refused):
+            pipeline.step_draft(self.listings, self.profile, self.rubric)
+
     def test_a_missing_log_is_not_reported_as_fine(self):
         ok, _ = pipeline.verify_log()
         self.assertFalse(ok)
