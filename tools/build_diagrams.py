@@ -20,7 +20,11 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SRC = os.path.join(ROOT, "diagrams", "src")
 OUT = os.path.join(ROOT, "diagrams")
 SCALE = 2
-CHROME = os.environ.get("CHROME", "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome")
+def find_chrome():
+    """Finds a Chrome or Chromium to render with. Set the CHROME environment variable to choose one."""
+    for c in (os.environ.get("CHROME", ""), "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome", "google-chrome", "google-chrome-stable", "chromium", "chromium-browser"):
+        if c and (os.path.isfile(c) or shutil.which(c)): return c
+    sys.exit("Could not find Chrome or Chromium. Install one, or set the CHROME environment variable to its path.")
 
 # One distinct colour pair per kind of box. Text is always near-black for contrast.
 KINDS = {
@@ -104,9 +108,9 @@ def specs():
 
 
 def render_png(svg, png, W, H):
-    prof = tempfile.mkdtemp(prefix="gallery-chrome-")
+    prof = tempfile.mkdtemp(prefix="diagram-chrome-")
     try:
-        cmd = [CHROME, "--headless=new", "--disable-gpu", "--hide-scrollbars", f"--user-data-dir={prof}",
+        cmd = [find_chrome(), "--headless=new", "--disable-gpu", "--hide-scrollbars", f"--user-data-dir={prof}",
                f"--force-device-scale-factor={SCALE}", f"--window-size={W},{H}", f"--screenshot={png}", "file://" + svg]
         subprocess.run(cmd, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, timeout=90, check=True)
     finally:
