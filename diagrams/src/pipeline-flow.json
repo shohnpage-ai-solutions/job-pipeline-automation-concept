@@ -78,7 +78,7 @@
   },
   {
    "id": "log",
-   "label": "Audit log\n(append-only, hash chain)",
+   "label": "Audit log\n(every step, hash chain)",
    "kind": "data",
    "x": 40,
    "y": 420,
