@@ -162,6 +162,31 @@ class AuditLogTests(Base):
             f.write("\n".join(lines) + "\n")
         self.assertFalse(pipeline.verify_log()[0])
 
+    def test_truncating_the_end_of_the_log_is_detected(self):
+        """Fault injection: cut the last three entries off. A chain alone cannot see this; the head file can."""
+        self.make_log()
+        lines = read(pipeline.log_path()).splitlines()
+        with open(pipeline.log_path(), "w") as f:
+            f.write("\n".join(lines[:-3]) + "\n")
+        ok, msg = pipeline.verify_log()
+        self.assertFalse(ok)
+        self.assertIn("head file says", msg)
+
+    def test_editing_the_last_entry_is_detected(self):
+        self.make_log()
+        lines = read(pipeline.log_path()).splitlines()
+        lines[-1] = lines[-1].replace('"sent"', '"nothing"')
+        with open(pipeline.log_path(), "w") as f:
+            f.write("\n".join(lines) + "\n")
+        ok, msg = pipeline.verify_log()
+        self.assertFalse(ok)
+        self.assertIn("head file", msg)
+
+    def test_a_missing_head_file_is_not_reported_as_fine(self):
+        self.make_log()
+        os.remove(pipeline.head_path())
+        self.assertFalse(pipeline.verify_log()[0])
+
     def test_a_missing_log_is_not_reported_as_fine(self):
         ok, _ = pipeline.verify_log()
         self.assertFalse(ok)

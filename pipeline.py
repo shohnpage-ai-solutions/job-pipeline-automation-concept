@@ -127,16 +127,27 @@ def _last_hash():
     return hashlib.sha256(last.encode()).hexdigest() if last else "start"
 
 
+def head_path(): return os.path.join(out_dir(), "audit.head")
+
+
+def _line_hash(line): return hashlib.sha256(line.encode()).hexdigest()
+
+
 def audit(actor, action, item="", detail=""):
-    """Appends one line. Each line carries the hash of the line before it, so an edit breaks the chain."""
+    """Appends one line. Each line carries the hash of the line before it, so an edit breaks the chain.
+    A small head file records the entry count and the last line's hash, so cutting off the end of the log,
+    or editing its last line, is caught as well."""
     os.makedirs(out_dir(), exist_ok=True)
     entry = {"time": datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%d %H:%M:%S UTC"),
              "actor": actor, "action": action, "item": item, "detail": detail, "prev": _last_hash()}
-    with open(log_path(), "a") as f: f.write(json.dumps(entry, sort_keys=True) + "\n")
+    line = json.dumps(entry, sort_keys=True) + "\n"
+    with open(log_path(), "a") as f: f.write(line)
+    with open(log_path()) as f: count = sum(1 for l in f if l.strip())
+    with open(head_path(), "w") as f: json.dump({"count": count, "hash": _line_hash(line)}, f)
 
 
 def verify_log():
-    """Returns (ok, message). Checks the hash chain from the first line to the last."""
+    """Returns (ok, message). Checks the hash chain, then checks the count and last line against the head file."""
     if not os.path.exists(log_path()): return False, "no log file"
     prev, n = "start", 0
     with open(log_path()) as f:
@@ -144,8 +155,13 @@ def verify_log():
             if not line.strip(): continue
             entry = json.loads(line)
             if entry["prev"] != prev: return False, f"chain broken at entry {n + 1}"
-            prev = hashlib.sha256(line.encode()).hexdigest(); n += 1
-    return (n > 0), (f"{n} entries, chain intact" if n else "log is empty")
+            prev = _line_hash(line); n += 1
+    if n == 0: return False, "log is empty"
+    if not os.path.exists(head_path()): return False, "head file missing, so the end of the log cannot be checked"
+    with open(head_path()) as f: head = json.load(f)
+    if head.get("count") != n: return False, f"log has {n} entries but the head file says {head.get('count')}"
+    if head.get("hash") != prev: return False, "last entry does not match the head file"
+    return True, f"{n} entries, chain intact (head matches)"
 
 
 # ---------------------------------------------------------------- the steps
