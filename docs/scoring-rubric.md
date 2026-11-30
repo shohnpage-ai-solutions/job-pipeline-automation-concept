@@ -23,6 +23,10 @@ The score is the weighted sum out of 100. Each red-flag phrase takes 10 points o
 - **The thresholds are chosen to spread results.** If almost everything lands in class A, the ranking tells you nothing. The sample data is checked to land in all three classes.
 - **Limits are part of the rubric.** The maximum number of drafts and sends per run sits next to the weights, so the controls are visible and easy to change.
 
+## A note on the sample profile
+
+The made-up candidate prefers local work, so remote roles in other cities get no location credit. That is why some strong remote listings rank in class B in the demo. It is a setting in the profile file, not a rule of the rubric.
+
 ## What the rubric does not do
 
 It does not judge whether a company is a good place to work, and it does not read between the lines of a listing. It narrows a long list to a short one so that a person spends their time on the best matches. Decisions stay with that person.
