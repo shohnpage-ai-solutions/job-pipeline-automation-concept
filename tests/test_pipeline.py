@@ -48,7 +48,6 @@ class ScoringTests(Base):
         plain = pipeline.score_listing(clean, self.profile, self.rubric)
         self.assertLess(flagged[0], plain[0])
         self.assertTrue(any("red flag" in n for n in flagged[3]))
-        self.assertEqual(flagged[1], "C")
 
     def test_a_red_flag_caps_even_a_perfect_match(self):
         """Fault injection: take the best listing and add a red-flag phrase. It must drop to class C."""
@@ -80,6 +79,7 @@ class DraftTests(Base):
 
     def test_a_second_run_does_not_redraft_the_same_listing(self):
         first = pipeline.step_draft(self.listings, self.profile, self.rubric)
+        self.assertTrue(first, "the first run must draft something, or this test proves nothing")
         second = pipeline.step_draft(self.listings, self.profile, self.rubric)
         self.assertEqual(set(first) & set(second), set())
 
