@@ -7,7 +7,6 @@
    "title": "Project Manager, Platform Migration",
    "city": "Riverton",
    "remote": false,
-   "pay_min_hourly": 55,
    "pay_max_hourly": 70,
    "level": "senior",
    "skills": [
@@ -25,7 +24,6 @@
    "title": "Senior Program Manager",
    "city": "Lakemont",
    "remote": true,
-   "pay_min_hourly": 60,
    "pay_max_hourly": 80,
    "level": "senior",
    "skills": [
@@ -43,7 +41,6 @@
    "title": "Delivery Lead, Digital Services",
    "city": "Riverton",
    "remote": true,
-   "pay_min_hourly": 48,
    "pay_max_hourly": 58,
    "level": "mid",
    "skills": [
@@ -60,7 +57,6 @@
    "title": "Project Coordinator",
    "city": "Ashford Bay",
    "remote": false,
-   "pay_min_hourly": 28,
    "pay_max_hourly": 34,
    "level": "junior",
    "skills": [
@@ -76,7 +72,6 @@
    "title": "Program Manager, Member Services",
    "city": "Riverton",
    "remote": false,
-   "pay_min_hourly": null,
    "pay_max_hourly": null,
    "level": "senior",
    "skills": [
@@ -93,7 +88,6 @@
    "title": "Project Manager, Field Operations",
    "city": "Ashford Bay",
    "remote": false,
-   "pay_min_hourly": 52,
    "pay_max_hourly": 62,
    "level": "senior",
    "skills": [
@@ -111,7 +105,6 @@
    "title": "Sales Project Manager",
    "city": "Lakemont",
    "remote": true,
-   "pay_min_hourly": null,
    "pay_max_hourly": null,
    "level": "mid",
    "skills": [
@@ -127,7 +120,6 @@
    "title": "Producer",
    "city": "Riverton",
    "remote": false,
-   "pay_min_hourly": 35,
    "pay_max_hourly": 45,
    "level": "mid",
    "skills": [
@@ -143,7 +135,6 @@
    "title": "Senior Project Manager",
    "city": "Lakemont",
    "remote": true,
-   "pay_min_hourly": 58,
    "pay_max_hourly": 66,
    "level": "senior",
    "skills": [
@@ -162,7 +153,6 @@
    "title": "Delivery Lead",
    "city": "Ashford Bay",
    "remote": true,
-   "pay_min_hourly": 44,
    "pay_max_hourly": 52,
    "level": "mid",
    "skills": [
@@ -178,7 +168,6 @@
    "title": "Program Manager, AI Initiatives",
    "city": "Riverton",
    "remote": true,
-   "pay_min_hourly": 65,
    "pay_max_hourly": 85,
    "level": "senior",
    "skills": [
@@ -197,7 +186,6 @@
    "title": "Operations Analyst",
    "city": "Lakemont",
    "remote": false,
-   "pay_min_hourly": 38,
    "pay_max_hourly": 46,
    "level": "mid",
    "skills": [
